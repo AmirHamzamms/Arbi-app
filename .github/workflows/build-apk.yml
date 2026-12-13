@@ -17,6 +17,10 @@ jobs:
           java-version: 17
       - run: npm install
       - run: npx cap add android
+      - name: Make app icon
+        run: |
+          npm install --no-save sharp
+          node make-icons.js
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
